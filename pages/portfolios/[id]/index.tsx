@@ -3,7 +3,7 @@ import BaseLayout from '@/components/layouts/BaseLayout';
 import BasePage from '@/components/BasePage';
 import { useGetUser } from '@/actions/user';
 import { formatDate } from 'helpers/functions';
-import PortfolioApi from '@/lib/api/portfolios';
+import { getPortfolio, listPortfolios } from '@/lib/content';
 import { useRouter } from 'next/router';
 import type { GetStaticPaths, GetStaticProps } from 'next';
 import type { Portfolio } from '@/types/app';
@@ -51,8 +51,7 @@ const PortfolioDetail = ({portfolio}: {portfolio: Portfolio}) => {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const json = await new PortfolioApi().getAll<Portfolio[]>();
-  const portfolios = json.data;
+  const portfolios = await listPortfolios();
   const paths = portfolios.map(portfolio => {
     return {
       params: {id: portfolio._id}
@@ -64,8 +63,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps<{portfolio: Portfolio}, {id: string}> = async ({params}) => {
   if (!params) return {notFound: true};
-  const json = await new PortfolioApi().getById<Portfolio>(params.id);
-  const portfolio = json.data;
+  const portfolio = await getPortfolio(params.id);
   return { props: {portfolio}, revalidate: 1};
 };
 

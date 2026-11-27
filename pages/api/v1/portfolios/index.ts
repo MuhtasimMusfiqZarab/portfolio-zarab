@@ -1,19 +1,23 @@
 
 
-import PortfolioApi from '@/lib/api/portfolios';
-import { getAccessToken } from '@/utils/auth0';
+import { createPortfolio, listPortfolios } from '@/lib/content';
+import { requireAdmin } from '@/utils/apiAuth';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { respondWithApiError } from '@/utils/apiError';
 
-export default async function createPortfolio(req: NextApiRequest, res: NextApiResponse) {
+export default async function handlePortfolios(req: NextApiRequest, res: NextApiResponse) {
   try {
-    const accessToken = await getAccessToken(req);
-    if (!accessToken) {
-      return res.status(401).json({error: 'Authentication required'});
+    if (req.method === 'GET') {
+      return res.status(200).json(await listPortfolios());
     }
-    const json = await new PortfolioApi(accessToken).create(req.body);
-    return res.json(json.data);
-  } catch(error) {
+    if (req.method === 'POST') {
+      await requireAdmin(req);
+      return res.status(201).json(await createPortfolio(req.body));
+    }
+
+    res.setHeader('Allow', ['GET', 'POST']);
+    return res.status(405).json({error: 'Method not allowed'});
+  } catch (error) {
     return respondWithApiError(error, res);
   }
 }

@@ -5,7 +5,7 @@ import { useGetUser } from '@/actions/user';
 import Masthead from 'components/shared/Masthead';
 import { Row, Col } from 'reactstrap';
 import BlogItem from 'components/BlogItem';
-import BlogApi from 'lib/api/blogs';
+import { listPublishedBlogs } from '@/lib/content';
 import type { GetStaticProps } from 'next';
 import type { Blog, BlogApiEntry } from '@/types/app';
 
@@ -38,7 +38,7 @@ const Blogs = ({blogs}: {blogs: Blog[]}) => {
 }
 
 export const getStaticProps: GetStaticProps<{blogs: Blog[]}> = async () => {
-  const { data } = await new BlogApi().getAll<BlogApiEntry[]>();
+  const data = await listPublishedBlogs();
   const blogs = data.map((item: BlogApiEntry) => ({...item.blog, author: item.author}))
   return {
     props: { blogs },

@@ -16,12 +16,15 @@ AUTH0_CLIENT_ID=YOUR_AUTH0_CLIENT_ID
 AUTH0_CLIENT_SECRET=YOUR_AUTH0_CLIENT_SECRET
 AUTH0_AUDIENCE=https://YOUR_TENANT.us.auth0.com/api/v2/
 AUTH0_NAMESPACE=YOUR_AUTH0_NAMESPACE
-PORTFOLIO_API_URL=http://localhost:3001/api/v1
+DATABASE_URL=postgresql://<db-user>:<db-password>@<host>:5432/<database>?sslmode=require
 BASE_URL=http://localhost:3000
 ```
 
 3. Replace `YOUR_TENANT` with your Auth0 tenant name. Keep `AUTH0_BASE_URL` as `http://localhost:3000` for local development; this is the app URL, not the Auth0 issuer. Configure Auth0 Allowed Callback URLs to include `http://localhost:3000/auth/callback` and Allowed Logout URLs to include `http://localhost:3000`.
-4. Run `npm run dev`.
+4. Create a PostgreSQL database with a managed provider (or locally), set `DATABASE_URL` to its connection string, then run `npm run db:migrate` to create the tables and indexes. Keep the connection string private and do not commit it.
+5. Run `npm run dev`.
+
+The Next.js API routes under `pages/api/v1` are the serverless backend and store portfolios and blogs in PostgreSQL tables. Portfolio and blog write routes require an authenticated Auth0 admin. Add portfolio rows to the `portfolios` table to populate the site.
 
 ## TypeScript
 

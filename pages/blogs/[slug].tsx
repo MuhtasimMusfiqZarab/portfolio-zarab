@@ -6,7 +6,7 @@ import { useGetUser } from '@/actions/user';
 import { SlateView } from 'slate-simple-editor';
 import Avatar from 'components/shared/Avatar';
 
-import BlogApi from 'lib/api/blogs';
+import { getPublishedBlogBySlug, listPublishedBlogs } from '@/lib/content';
 import type { GetStaticPaths, GetStaticProps } from 'next';
 import type { AuthUser, Blog, BlogApiEntry, BlogDetailProps } from '@/types/app';
 
@@ -35,14 +35,14 @@ const BlogDetail = ({blog, author}: BlogDetailProps) => {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const { data } = await new BlogApi().getAll<BlogApiEntry[]>();
+  const data = await listPublishedBlogs();
   const paths = data.map(({blog}) => ({params: { slug: blog.slug}}));
   return { paths, fallback: false};
 };
 
 export const getStaticProps: GetStaticProps<BlogDetailProps, {slug: string}> = async ({params}) => {
   if (!params) return {notFound: true};
-  const { data: {blog, author}} = await new BlogApi().getBySlug<BlogDetailProps>(params.slug);
+  const {blog, author} = await getPublishedBlogBySlug(params.slug);
   return {props: {blog, author}, revalidate: 1}
 };
 

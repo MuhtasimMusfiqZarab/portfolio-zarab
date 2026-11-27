@@ -7,15 +7,18 @@
     "build": "next build",
     "start-dev": "cross-env NODE_ENV=production next start",
     "start": "next start",
+    "db:migrate": "node scripts/migrate.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "^4.33.0",
+    "@next/env": "^16.4.5",
     "axios": "^0.19.2",
     "bootstrap": "^4.4.1",
     "cross-env": "^7.0.2",
     "moment": "^2.25.3",
     "next": "16.4.5",
+    "pg": "^8.23.1",
     "react": "19.2.1",
     "react-datepicker": "^9.1.0",
     "react-dom": "19.2.1",
@@ -29,6 +32,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.0.2"

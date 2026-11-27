@@ -3,17 +3,22 @@
 import { useState } from 'react';
 import BaseLayout from '@/components/layouts/BaseLayout';
 import BasePage from '@/components/BasePage';
-import { Row, Col, Button } from 'reactstrap';
+import { Row, Col, Button, Alert } from 'reactstrap';
 import { useRouter } from 'next/router';
 import { useGetUser } from '@/actions/user';
 import { useDeletePortfolio } from '@/actions/portfolios';
-import PortfolioApi from '@/lib/api/portfolios';
+import { listPortfolios } from '@/lib/content';
 import PortfolioCard from '@/components/PortfolioCard';
 import { isAuthorized } from '@/utils/authorization';
-import type { GetStaticProps } from 'next';
+import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import type { Portfolio } from '@/types/app';
 
-const Portfolios = ({portfolios: initialPortfolios}: {portfolios: Portfolio[]}) => {
+interface PortfoliosPageProps {
+  portfolios: Portfolio[];
+  loadError: 'missing-config' | 'unavailable' | null;
+}
+
+const Portfolios = ({portfolios: initialPortfolios, loadError}: InferGetStaticPropsType<typeof getStaticProps>) => {
   const router = useRouter();
   const [portfolios, setPortfolios] = useState(initialPortfolios);
   const [deletePortfolio, {data, error}] = useDeletePortfolio();
@@ -34,6 +39,13 @@ const Portfolios = ({portfolios: initialPortfolios}: {portfolios: Portfolio[]}) 
         title="Newest Portfolios - Filip Jerga"
         header="Portfolios"
         className="portfolio-page">
+        {loadError && (
+          <Alert color="danger" role="alert">
+            {loadError === 'missing-config'
+              ? 'PostgreSQL is not configured. Set DATABASE_URL in .env.development.local and restart the app.'
+              : 'Portfolios are temporarily unavailable. Please try again later.'}
+          </Alert>
+        )}
         <Row>
           { portfolios.map(portfolio =>
             <Col
@@ -68,13 +80,24 @@ const Portfolios = ({portfolios: initialPortfolios}: {portfolios: Portfolio[]}) 
   )
 }
 
-export const getStaticProps: GetStaticProps<{portfolios: Portfolio[]}> = async () => {
-  const json = await new PortfolioApi().getAll<Portfolio[]>();
-  const portfolios = json.data;
-  return {
-    props: { portfolios },
-    revalidate: 1
-  };
-}
+export const getStaticProps: GetStaticProps<PortfoliosPageProps> = async () => {
+  try {
+    return {
+      props: {portfolios: await listPortfolios(), loadError: null},
+      revalidate: 1
+    };
+  } catch (error) {
+    console.error('Failed to load portfolios:', error);
+    return {
+      props: {
+        portfolios: [],
+        loadError: error instanceof Error && error.message === 'DATABASE_URL must be configured'
+          ? 'missing-config'
+          : 'unavailable'
+      },
+      revalidate: 1
+    };
+  }
+};
 
 export default Portfolios;

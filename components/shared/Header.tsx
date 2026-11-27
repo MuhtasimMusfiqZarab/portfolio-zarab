@@ -32,7 +32,7 @@ const BsNavLink = (props: NavLinkProps) => {
 }
 
 const BsNavBrand = () =>
-  <Link href="/" className="navbar-brand port-navbar-brand">Filip Jerga</Link>
+  <Link href="/" className="navbar-brand port-navbar-brand">Muhtasim Musfiq</Link>
 
 const LoginLink = () =>
   <a className="nav-link port-navbar-link" href="/auth/login">Login</a>
