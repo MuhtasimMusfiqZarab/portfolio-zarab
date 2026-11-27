@@ -9,7 +9,7 @@ const auth0 = new Auth0Client({
   appBaseUrl: process.env.AUTH0_BASE_URL,
   authorizationParameters: {
     audience: process.env.AUTH0_AUDIENCE,
-    scope: 'openid profile'
+    scope: 'openid profile email'
   }
 });
 

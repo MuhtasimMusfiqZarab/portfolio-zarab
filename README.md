@@ -16,6 +16,7 @@ AUTH0_CLIENT_ID=YOUR_AUTH0_CLIENT_ID
 AUTH0_CLIENT_SECRET=YOUR_AUTH0_CLIENT_SECRET
 AUTH0_AUDIENCE=https://YOUR_TENANT.us.auth0.com/api/v2/
 AUTH0_NAMESPACE=YOUR_AUTH0_NAMESPACE
+AUTH0_ADMIN_EMAIL=YOUR_VERIFIED_ADMIN_EMAIL
 DATABASE_URL=postgresql://<db-user>:<db-password>@<host>:5432/<database>?sslmode=require
 BASE_URL=http://localhost:3000
 ```
@@ -25,6 +26,8 @@ BASE_URL=http://localhost:3000
 5. Run `npm run dev`.
 
 The Next.js API routes under `pages/api/v1` are the serverless backend and store portfolios and blogs in PostgreSQL tables. Portfolio and blog write routes require an authenticated Auth0 admin. Add portfolio rows to the `portfolios` table to populate the site.
+
+The email configured in `AUTH0_ADMIN_EMAIL` is granted the `admin` role only when Auth0 reports that email as verified. Restart the app after changing environment values.
 
 ## TypeScript
 

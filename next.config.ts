@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   },
   env: {
     AUTH0_NAMESPACE: process.env.AUTH0_NAMESPACE,
+    AUTH0_ADMIN_EMAIL: process.env.AUTH0_ADMIN_EMAIL,
     BASE_URL: process.env.BASE_URL
   }
 };

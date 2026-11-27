@@ -1,5 +1,7 @@
 export interface AuthUser {
   name?: string;
+  email?: string;
+  email_verified?: boolean;
   picture?: string;
   [claim: string]: unknown;
 }

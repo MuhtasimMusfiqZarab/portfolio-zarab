@@ -89,6 +89,17 @@ const Header = ({user, loading, className = ''}: HeaderProps) => {
   const toggle = () => setIsOpen(!isOpen);
 
   useEffect(() => {
+    if (user) {
+      console.info('Authenticated user profile:', {
+        name: user.name,
+        email: user.email,
+        picture: user.picture,
+        sub: user.sub
+      });
+    }
+  }, [user]);
+
+  useEffect(() => {
     const updateIsMobile = () => setIsMobile(window.innerWidth < 768);
     updateIsMobile();
     window.addEventListener('resize', updateIsMobile);
