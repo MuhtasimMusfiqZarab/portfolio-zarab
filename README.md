@@ -1,24 +1,28 @@
 # portfolio-jerga-app
-Next.js Serverless App - Udemy course material
+Next.js portfolio application
 
-[Complete Next.js with React & Node - Beautiful Portfolio App
-](https://www.udemy.com/course/awesome-nextjs-with-react-and-node-amazing-portfolio-app/?referralCode=154895384642AFFCE598)
+Requires Node.js 20.9 or newer.
 
-### 1. Run `npm install` to install all of the dependencies
+## Setup
 
-### 2. in root folder create `env.development.local` file with following content:
-```javascript
-AUTH0_DOMAIN=YOUR_AUTH0_DOMAIN
+1. Install dependencies with `npm install`.
+2. Create `.env.development.local` with the following values:
+
+```dotenv
+AUTH0_SECRET=<generate-with-openssl-rand-hex-32>
+AUTH0_BASE_URL=http://localhost:3000
+AUTH0_ISSUER_BASE_URL=https://YOUR_TENANT.us.auth0.com
 AUTH0_CLIENT_ID=YOUR_AUTH0_CLIENT_ID
 AUTH0_CLIENT_SECRET=YOUR_AUTH0_CLIENT_SECRET
-AUTH0_REDIRECT_URI=http://localhost:3000/api/v1/callback
-AUTH0_POST_LOGOUT_REDIRECT_URI=http://localhost:3000/
-AUTH0_COOKIE_SECRET=SOME_UNIQUE_STRING //e.g. asd7ad9879d8a7d89adkabsdhjbasbdas98as7d>?{sd9a87dd8a7d9adad7a8d}
+AUTH0_AUDIENCE=https://YOUR_TENANT.us.auth0.com/api/v2/
 AUTH0_NAMESPACE=YOUR_AUTH0_NAMESPACE
-AUTH0_AUDIENCE=YOUR_AUTH0_AUDIENCE
-
 PORTFOLIO_API_URL=http://localhost:3001/api/v1
 BASE_URL=http://localhost:3000
 ```
 
-### 3. run `npm run dev`
+3. Replace `YOUR_TENANT` with your Auth0 tenant name. Keep `AUTH0_BASE_URL` as `http://localhost:3000` for local development; this is the app URL, not the Auth0 issuer. Configure Auth0 Allowed Callback URLs to include `http://localhost:3000/auth/callback` and Allowed Logout URLs to include `http://localhost:3000`.
+4. Run `npm run dev`.
+
+## TypeScript
+
+The application pages, components, API routes, and shared modules use TypeScript. Run `npm run typecheck` to validate them. Historical examples in `resources/` and directly served files in `public/` are excluded from compilation.

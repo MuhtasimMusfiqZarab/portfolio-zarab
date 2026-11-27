@@ -3,30 +3,34 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node server.js",
+    "dev": "next dev",
     "build": "next build",
-    "start-dev": "cross-env NODE_ENV=production node server.js",
-    "start": "next start"
+    "start-dev": "cross-env NODE_ENV=production next start",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@auth0/nextjs-auth0": "^1.9.2",
+    "@auth0/nextjs-auth0": "^4.33.0",
     "axios": "^0.19.2",
     "bootstrap": "^4.4.1",
     "cross-env": "^7.0.2",
-    "express": "^4.17.1",
     "moment": "^2.25.3",
-    "next": "^10.2.3",
-    "next-routes": "^1.4.2",
-    "react": "16.13.1",
-    "react-datepicker": "^2.15.0",
-    "react-dom": "16.13.1",
-    "react-hook-form": "^5.7.2",
-    "react-resize-detector": "^4.2.3",
+    "next": "16.4.5",
+    "react": "19.2.1",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "19.2.1",
+    "react-hook-form": "^7.92.0",
     "react-toastify": "^6.0.4",
-    "react-typed": "^1.2.0",
-    "reactstrap": "^8.4.1",
+    "react-typed": "^2.0.12",
+    "reactstrap": "^9.2.3",
     "sass": "^1.26.5",
     "slate-simple-editor": "git+https://github.com/Jerga99/slate-simple-editor.git",
     "swr": "^0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
   }
 }
