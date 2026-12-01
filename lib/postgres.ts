@@ -6,9 +6,9 @@ const globalForPostgres = globalThis as typeof globalThis & {
 };
 
 export function getPostgresPool() {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = process.env.NILEDB_URL;
   if (!connectionString) {
-    throw new Error('DATABASE_URL must be configured');
+    throw new Error('NILEDB_URL must be configured');
   }
 
   if (!globalForPostgres.postgresPool) {

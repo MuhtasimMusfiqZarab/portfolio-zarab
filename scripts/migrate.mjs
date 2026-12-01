@@ -6,9 +6,9 @@ import { resolve } from 'node:path';
 const {loadEnvConfig} = nextEnv;
 loadEnvConfig(process.cwd(), true);
 
-const connectionString = process.env.DATABASE_URL;
+const connectionString = process.env.NILEDB_URL;
 if (!connectionString) {
-  throw new Error('DATABASE_URL must be configured before running migrations');
+  throw new Error('NILEDB_URL must be configured before running migrations');
 }
 
 let databaseUrl;
@@ -16,13 +16,13 @@ try {
   databaseUrl = new URL(connectionString);
 } catch {
   throw new Error(
-    'DATABASE_URL is not a valid URL. Copy the full PostgreSQL connection string from your provider; expected format: postgresql://USER:PASSWORD@HOST:5432/DATABASE'
+    'NILEDB_URL is not a valid URL. Copy the full PostgreSQL connection string from your provider; expected format: postgresql://USER:PASSWORD@HOST:5432/DATABASE'
   );
 }
 
 if (!['postgres:', 'postgresql:'].includes(databaseUrl.protocol) || !databaseUrl.hostname || databaseUrl.pathname.length < 2) {
   throw new Error(
-    'DATABASE_URL must be a PostgreSQL connection URL with a hostname and database name; expected format: postgresql://USER:PASSWORD@HOST:5432/DATABASE'
+    'NILEDB_URL must be a PostgreSQL connection URL with a hostname and database name; expected format: postgresql://USER:PASSWORD@HOST:5432/DATABASE'
   );
 }
 

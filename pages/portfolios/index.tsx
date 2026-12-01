@@ -42,7 +42,7 @@ const Portfolios = ({portfolios: initialPortfolios, loadError}: InferGetStaticPr
         {loadError && (
           <Alert color="danger" role="alert">
             {loadError === 'missing-config'
-              ? 'PostgreSQL is not configured. Set DATABASE_URL in .env.development.local and restart the app.'
+              ? 'PostgreSQL is not configured. Set NILEDB_URL in .env.development.local and restart the app.'
               : 'Portfolios are temporarily unavailable. Please try again later.'}
           </Alert>
         )}
@@ -91,7 +91,7 @@ export const getStaticProps: GetStaticProps<PortfoliosPageProps> = async () => {
     return {
       props: {
         portfolios: [],
-        loadError: error instanceof Error && error.message === 'DATABASE_URL must be configured'
+        loadError: error instanceof Error && error.message === 'NILEDB_URL must be configured'
           ? 'missing-config'
           : 'unavailable'
       },
