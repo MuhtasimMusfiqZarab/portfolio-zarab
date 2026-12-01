@@ -1,6 +1,5 @@
 
 import Header from '@/components/shared/Header';
-import { ToastContainer } from 'react-toastify';
 import type { ReactNode } from 'react';
 import type { AuthUser } from '@/types/app';
 
@@ -24,7 +23,6 @@ const BaseLayout = ({className = '', user, navClass = 'with-bg', loading, childr
           {children}
         </div>
       </main>
-      <ToastContainer />
     </div>
   )
 }

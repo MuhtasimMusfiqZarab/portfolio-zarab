@@ -16,21 +16,11 @@ const PortfolioEdit = ({user}: AuthPageProps) => {
   const { data: initialData } = useGetPortfolio(router.query.id);
 
   const _updatePortfolio = async (data: PortfolioFormValues) => {
-    // try {
-    //   await updatePortfolio(router.query.id, data);
-    //   toast.success('Portfolio has been updated!', {autoClose: 2000})
-    // } catch {
-    //   toast.error('Ooops some error!', {autoClose: 2000})
-    // }
-
-    // updatePortfolio(router.query.id, data)
-    //   .then(() => toast.success('Portfolio has been updated!', {autoClose: 2000}))
-    //   .catch(() => toast.error('Ooops some error!', {autoClose: 2000}))
-
     const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
     if (!id) return;
     await updatePortfolio(id, data);
-    toast.success('Portfolio has been updated!', {autoClose: 2000})
+    toast.success('Portfolio has been updated!', { autoClose: 2000 });
+    await router.push('/portfolios');
   }
 
   return (
