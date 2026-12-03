@@ -71,11 +71,14 @@ let pool;
 
 try {
   pool = await connectToTargetDatabase();
-  const migration = await readFile(
-    resolve(process.cwd(), 'db/migrations/001_initial_schema.sql'),
-    'utf8'
-  );
-  await pool.query(migration);
+  for (const migrationFile of [
+    'db/migrations/001_initial_schema.sql',
+    'db/migrations/002_portfolio_kinds.sql',
+    'db/migrations/003_nullable_portfolio_fields.sql'
+  ]) {
+    const migration = await readFile(resolve(process.cwd(), migrationFile), 'utf8');
+    await pool.query(migration);
+  }
   console.log('PostgreSQL schema migration completed.');
 } catch (error) {
   console.error('PostgreSQL schema migration failed:', error);

@@ -14,7 +14,9 @@ import type { AuthPageProps } from '@/types/app';
 const PortfolioNew = ({user, loading: userLoading}: AuthPageProps) => {
   const [createPortfolio, {data, loading, error}] = useCreatePortfolio();
 
-  if (data) { return <Redirect to="/portfolios" /> }
+  if (data) {
+    return <Redirect to={data.kind === 'project' ? '/projects' : '/experience'} />;
+  }
 
   return (
     <BaseLayout user={user} loading={userLoading}>

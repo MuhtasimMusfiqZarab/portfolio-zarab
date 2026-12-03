@@ -18,9 +18,9 @@ const PortfolioEdit = ({user}: AuthPageProps) => {
   const _updatePortfolio = async (data: PortfolioFormValues) => {
     const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
     if (!id) return;
-    await updatePortfolio(id, data);
+    const updatedPortfolio = await updatePortfolio(id, data);
     toast.success('Portfolio has been updated!', { autoClose: 2000 });
-    await router.push('/portfolios');
+    await router.push(updatedPortfolio.kind === 'project' ? '/projects' : '/experience');
   }
 
   return (

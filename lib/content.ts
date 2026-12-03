@@ -1,17 +1,21 @@
 import { randomUUID } from 'node:crypto';
 import { query } from '@/lib/postgres';
-import type { AuthUser, Blog, BlogApiEntry, BlogDetailProps, Portfolio } from '@/types/app';
+import type { AuthUser, Blog, BlogApiEntry, BlogDetailProps, Portfolio, PortfolioKind, ProjectStatus } from '@/types/app';
 
 interface PortfolioRow {
   id: string;
+  kind: PortfolioKind;
   title: string;
-  company: string;
-  company_website: string;
-  location: string;
-  job_title: string;
-  description: string;
+  company: string | null;
+  company_website: string | null;
+  location: string | null;
+  description: string | null;
   start_date: Date | null;
   end_date: Date | null;
+  tech_stack: string | null;
+  github_url: string | null;
+  demo_url: string | null;
+  project_status: ProjectStatus | null;
 }
 
 interface BlogRow {
@@ -42,14 +46,18 @@ function assertId(id: string, item: string) {
 function serializePortfolio(row: PortfolioRow): Portfolio {
   return {
     _id: row.id,
+    kind: row.kind,
     title: row.title,
-    company: row.company,
-    companyWebsite: row.company_website,
-    location: row.location,
-    jobTitle: row.job_title,
-    description: row.description,
+    company: row.company ?? '',
+    companyWebsite: row.company_website ?? '',
+    location: row.location ?? '',
+    description: row.description ?? '',
     startDate: row.start_date?.toISOString() ?? null,
-    endDate: row.end_date?.toISOString() ?? null
+    endDate: row.end_date?.toISOString() ?? null,
+    techStack: row.tech_stack ?? '',
+    githubUrl: row.github_url ?? '',
+    demoUrl: row.demo_url ?? '',
+    projectStatus: row.project_status ?? 'in-progress'
   };
 }
 
@@ -74,16 +82,51 @@ function parseDate(value: unknown, field: string): Date | null | undefined {
   return date;
 }
 
+function parsePortfolioKind(value: unknown, defaultKind: PortfolioKind = 'experience'): PortfolioKind {
+  if (value === undefined) return defaultKind;
+  if (value === 'experience' || value === 'project') return value;
+  throw new ApiError(400, 'Portfolio kind must be experience or project');
+}
+
+function parseProjectStatus(value: unknown, defaultStatus: ProjectStatus | null = 'in-progress'): ProjectStatus | null {
+  if (value === undefined) return defaultStatus;
+  if (value === null || value === '') return null;
+  if (value === 'in-progress' || value === 'completed' || value === 'paused') return value;
+  throw new ApiError(400, 'Project status must be in-progress, completed, or paused');
+}
+
+function parseOptionalText(value: unknown, field: string): string | null {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'string') throw new ApiError(400, `${field} must be text`);
+  return value.trim() ? value : null;
+}
+
+function parseOptionalUrl(value: unknown, field: string): string | null {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value !== 'string') throw new ApiError(400, `${field} must be a URL`);
+
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' || url.protocol === 'http:') return url.toString();
+  } catch {
+    throw new ApiError(400, `${field} must be a valid HTTP or HTTPS URL`);
+  }
+  throw new ApiError(400, `${field} must be a valid HTTP or HTTPS URL`);
+}
+
 function createSlug(title: string, id: string) {
   const base = title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'blog';
   return `${base}-${id}`;
 }
 
-export async function listPortfolios(): Promise<Portfolio[]> {
+export async function listPortfolios(kind?: PortfolioKind): Promise<Portfolio[]> {
   const {rows} = await query<PortfolioRow>(
-    `SELECT id, title, company, company_website, location, job_title, description, start_date, end_date
+    `SELECT id, kind, title, company, company_website, location, description,
+            start_date, end_date, tech_stack, github_url, demo_url, project_status
      FROM portfolios
-     ORDER BY created_at DESC, id DESC`
+     WHERE $1::text IS NULL OR kind = $1
+     ORDER BY created_at DESC, id DESC`,
+    [kind ?? null]
   );
   return rows.map(serializePortfolio);
 }
@@ -91,7 +134,8 @@ export async function listPortfolios(): Promise<Portfolio[]> {
 export async function getPortfolio(id: string): Promise<Portfolio> {
   assertId(id, 'Portfolio');
   const {rows} = await query<PortfolioRow>(
-    `SELECT id, title, company, company_website, location, job_title, description, start_date, end_date
+    `SELECT id, kind, title, company, company_website, location, description,
+            start_date, end_date, tech_stack, github_url, demo_url, project_status
      FROM portfolios WHERE id = $1`,
     [id]
   );
@@ -104,24 +148,40 @@ export async function createPortfolio(input: unknown): Promise<Portfolio> {
   if (!data || typeof data !== 'object' || typeof data.title !== 'string' || !data.title.trim()) {
     throw new ApiError(400, 'A portfolio title is required');
   }
+  const kind = parsePortfolioKind(data.kind);
   const startDate = parseDate(data.startDate, 'startDate') ?? null;
   const endDate = parseDate(data.endDate, 'endDate') ?? null;
+  const isProject = kind === 'project';
+  const company = isProject ? null : parseOptionalText(data.company, 'company');
+  const companyWebsite = isProject ? null : parseOptionalText(data.companyWebsite, 'companyWebsite');
+  const location = isProject ? null : parseOptionalText(data.location, 'location');
+  const description = parseOptionalText(data.description, 'description');
+  const techStack = isProject ? parseOptionalText(data.techStack, 'techStack') : null;
+  const githubUrl = isProject ? parseOptionalUrl(data.githubUrl, 'githubUrl') : null;
+  const demoUrl = isProject ? parseOptionalUrl(data.demoUrl, 'demoUrl') : null;
+  const projectStatus = isProject ? parseProjectStatus(data.projectStatus) : null;
   const id = randomUUID();
   const {rows} = await query<PortfolioRow>(
     `INSERT INTO portfolios
-       (id, title, company, company_website, location, job_title, description, start_date, end_date)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-     RETURNING id, title, company, company_website, location, job_title, description, start_date, end_date`,
+       (id, kind, title, company, company_website, location, description,
+        start_date, end_date, tech_stack, github_url, demo_url, project_status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+     RETURNING id, kind, title, company, company_website, location, description,
+               start_date, end_date, tech_stack, github_url, demo_url, project_status`,
     [
       id,
+      kind,
       data.title.trim(),
-      typeof data.company === 'string' ? data.company : '',
-      typeof data.companyWebsite === 'string' ? data.companyWebsite : '',
-      typeof data.location === 'string' ? data.location : '',
-      typeof data.jobTitle === 'string' ? data.jobTitle : '',
-      typeof data.description === 'string' ? data.description : '',
+      company,
+      companyWebsite,
+      location,
+      description,
       startDate,
-      endDate
+      endDate,
+      techStack,
+      githubUrl,
+      demoUrl,
+      projectStatus
     ]
   );
   return serializePortfolio(rows[0]);
@@ -135,19 +195,32 @@ export async function updatePortfolio(id: string, input: unknown): Promise<Portf
 
   const body = input as Partial<Portfolio>;
   const updates: Array<{column: string; value: unknown}> = [];
+  if (body.kind !== undefined) updates.push({column: 'kind', value: parsePortfolioKind(body.kind)});
+  if (body.projectStatus !== undefined) {
+    updates.push({column: 'project_status', value: parseProjectStatus(body.projectStatus)});
+  }
   const textFields = [
-    ['title', 'title'],
     ['company', 'company'],
     ['companyWebsite', 'company_website'],
     ['location', 'location'],
-    ['jobTitle', 'job_title'],
-    ['description', 'description']
+    ['description', 'description'],
+    ['techStack', 'tech_stack']
   ] as const;
+  if (body.title !== undefined) {
+    if (typeof body.title !== 'string' || !body.title.trim()) {
+      throw new ApiError(400, 'A portfolio title is required');
+    }
+    updates.push({column: 'title', value: body.title.trim()});
+  }
   for (const [field, column] of textFields) {
-    if (typeof body[field] === 'string') {
-      const value = body[field] as string;
-      if (field === 'title' && !value.trim()) throw new ApiError(400, 'A portfolio title is required');
-      updates.push({column, value: field === 'title' ? value.trim() : value});
+    if (body[field] !== undefined) {
+      updates.push({column, value: parseOptionalText(body[field], field)});
+    }
+  }
+
+  for (const [field, column] of [['githubUrl', 'github_url'], ['demoUrl', 'demo_url']] as const) {
+    if (body[field] !== undefined) {
+      updates.push({column, value: parseOptionalUrl(body[field], field)});
     }
   }
 
@@ -165,7 +238,8 @@ export async function updatePortfolio(id: string, input: unknown): Promise<Portf
   const {rows} = await query<PortfolioRow>(
     `UPDATE portfolios SET ${setClause}, updated_at = NOW()
      WHERE id = $1
-     RETURNING id, title, company, company_website, location, job_title, description, start_date, end_date`,
+     RETURNING id, kind, title, company, company_website, location, description,
+               start_date, end_date, tech_stack, github_url, demo_url, project_status`,
     values
   );
   if (!rows[0]) throw new ApiError(404, 'Portfolio not found');
@@ -176,7 +250,8 @@ export async function deletePortfolio(id: string): Promise<Portfolio> {
   assertId(id, 'Portfolio');
   const {rows} = await query<PortfolioRow>(
     `DELETE FROM portfolios WHERE id = $1
-     RETURNING id, title, company, company_website, location, job_title, description, start_date, end_date`,
+     RETURNING id, kind, title, company, company_website, location, description,
+               start_date, end_date, tech_stack, github_url, demo_url, project_status`,
     [id]
   );
   if (!rows[0]) throw new ApiError(404, 'Portfolio not found');

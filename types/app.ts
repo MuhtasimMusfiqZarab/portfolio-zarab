@@ -17,27 +17,38 @@ export interface Blog {
   author: AuthUser;
 }
 
+export type PortfolioKind = 'experience' | 'project';
+export type ProjectStatus = 'in-progress' | 'completed' | 'paused';
+
 export interface Portfolio {
   _id: string;
+  kind: PortfolioKind;
   title: string;
   company: string;
   companyWebsite: string;
   location: string;
-  jobTitle: string;
   description: string;
   startDate: string | Date | null;
   endDate: string | Date | null;
+  techStack: string;
+  githubUrl: string;
+  demoUrl: string;
+  projectStatus: ProjectStatus;
 }
 
 export interface PortfolioFormValues {
+  kind: PortfolioKind;
   title: string;
   company: string;
   companyWebsite: string;
   location: string;
-  jobTitle: string;
   description: string;
   startDate: Date | null;
   endDate: Date | null;
+  techStack: string;
+  githubUrl: string;
+  demoUrl: string;
+  projectStatus: ProjectStatus;
 }
 
 export interface AuthPageProps {

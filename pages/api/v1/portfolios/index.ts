@@ -4,11 +4,16 @@ import { createPortfolio, listPortfolios } from '@/lib/content';
 import { requireAdmin } from '@/utils/apiAuth';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { respondWithApiError } from '@/utils/apiError';
+import type { PortfolioKind } from '@/types/app';
 
 export default async function handlePortfolios(req: NextApiRequest, res: NextApiResponse) {
   try {
     if (req.method === 'GET') {
-      return res.status(200).json(await listPortfolios());
+      const {kind} = req.query;
+      if (kind !== undefined && kind !== 'experience' && kind !== 'project') {
+        return res.status(400).json({error: 'Portfolio kind must be experience or project'});
+      }
+      return res.status(200).json(await listPortfolios(kind as PortfolioKind | undefined));
     }
     if (req.method === 'POST') {
       await requireAdmin(req);

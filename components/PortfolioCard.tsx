@@ -10,12 +10,41 @@ interface PortfolioCardProps {
 
 const PortfolioCard = ({portfolio, children}: PortfolioCardProps) =>
   <Card className="portfolio-card">
-    <CardHeader className="portfolio-card-header">{portfolio.jobTitle}</CardHeader>
+    <CardHeader className="portfolio-card-header">
+      {portfolio.kind === 'experience'
+        ? portfolio.company || 'Work experience'
+        : portfolio.techStack || 'Personal project'}
+    </CardHeader>
     <CardBody>
-      <p className="portfolio-card-city">{portfolio.location}</p>
+      {portfolio.kind === 'experience' && <p className="portfolio-card-city">{portfolio.location}</p>}
       <CardTitle className="portfolio-card-title">{portfolio.title}</CardTitle>
       <CardText className="portfolio-card-text">{portfolio.description}</CardText>
-      {children}
+      {portfolio.kind === 'project' && (
+        <div className="portfolio-card-links">
+          <p className="mb-2">Status: {portfolio.projectStatus.replace('-', ' ')}</p>
+          {portfolio.githubUrl && (
+            <a
+              href={portfolio.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm btn-light mr-2"
+              onClick={event => event.stopPropagation()}>
+              View on GitHub
+            </a>
+          )}
+          {portfolio.demoUrl && (
+            <a
+              href={portfolio.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm btn-light"
+              onClick={event => event.stopPropagation()}>
+              Live demo
+            </a>
+          )}
+        </div>
+      )}
+      {children && <div className="mt-3">{children}</div>}
     </CardBody>
   </Card>
 

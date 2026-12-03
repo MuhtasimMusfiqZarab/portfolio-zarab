@@ -122,7 +122,10 @@ const Header = ({user, loading, className = ''}: HeaderProps) => {
               <BsNavLink href="/about" title="About"/>
             </NavItem>
             <NavItem className="port-navbar-item">
-              <BsNavLink href="/portfolios" title="Portfolios"/>
+              <BsNavLink href="/experience" title="Experience"/>
+            </NavItem>
+            <NavItem className="port-navbar-item">
+              <BsNavLink href="/projects" title="Projects"/>
             </NavItem>
             <NavItem className="port-navbar-item">
               <BsNavLink href="/blogs" title="Blogs"/>

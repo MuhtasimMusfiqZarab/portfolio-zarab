@@ -34,12 +34,39 @@ const PortfolioDetail = ({portfolio}: {portfolio: Portfolio}) => {
               { !router.isFallback &&
                 <>
                   <h1 className="cover-heading">{portfolio.title}</h1>
-                  <p className="lead dates">{formatDate(portfolio.startDate)} - {formatDate(portfolio.endDate) || 'Present'}</p>
-                  <p className="lead info mb-0">{portfolio.jobTitle} | {portfolio.company} | {portfolio.location}</p>
+                  {portfolio.kind === 'experience' ? (
+                    <>
+                      <p className="lead dates">{formatDate(portfolio.startDate)} - {formatDate(portfolio.endDate) || 'Present'}</p>
+                      <p className="lead info mb-0">
+                        {[portfolio.company, portfolio.location].filter(Boolean).join(' | ')}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      {portfolio.techStack && <p className="lead info mb-0">{portfolio.techStack}</p>}
+                      <p className="lead">Status: {portfolio.projectStatus.replace('-', ' ')}</p>
+                    </>
+                  )}
                   <p className="lead">{portfolio.description}</p>
-                  <p className="lead">
-                    <a href={portfolio.companyWebsite} target="_blank" rel="noreferrer" className="btn btn-lg btn-secondary">Visit Company</a>
-                  </p>
+                  {portfolio.kind === 'experience' && portfolio.companyWebsite && (
+                    <p className="lead">
+                      <a href={portfolio.companyWebsite} target="_blank" rel="noreferrer" className="btn btn-lg btn-secondary">Visit Company</a>
+                    </p>
+                  )}
+                  {portfolio.kind === 'project' && (
+                    <p className="lead">
+                      {portfolio.githubUrl && (
+                        <a href={portfolio.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-lg btn-secondary mr-2">
+                          View on GitHub
+                        </a>
+                      )}
+                      {portfolio.demoUrl && (
+                        <a href={portfolio.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-lg btn-secondary">
+                          Live demo
+                        </a>
+                      )}
+                    </p>
+                  )}
                 </>
               }
             </main>
