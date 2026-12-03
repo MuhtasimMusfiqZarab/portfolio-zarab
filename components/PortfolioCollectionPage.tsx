@@ -22,6 +22,7 @@ const PortfolioCollectionPage = ({kind, portfolios: initialPortfolios, loadError
   const {data: user, loading} = useGetUser();
   const isExperience = kind === 'experience';
   const heading = isExperience ? 'Work Experience' : 'Personal Projects';
+  const displayItems = isExperience ? items : [...items].reverse();
 
   const handleDelete = async (event: React.MouseEvent<HTMLElement>, id: string) => {
     event.stopPropagation();
@@ -49,7 +50,7 @@ const PortfolioCollectionPage = ({kind, portfolios: initialPortfolios, loadError
               <p>{isExperience ? 'No work experience entries yet.' : 'No personal projects yet.'}</p>
             </Col>
           )}
-          {items.map(portfolio => (
+          {displayItems.map(portfolio => (
             <Col
               key={portfolio._id}
               onClick={() => router.push(`/portfolios/${portfolio._id}`)}
