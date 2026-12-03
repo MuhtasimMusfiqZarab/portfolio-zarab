@@ -1,4 +1,5 @@
 import { Auth0Client } from '@auth0/nextjs-auth0/server';
+import { NextResponse } from 'next/server';
 import { isAuthorized } from '@/utils/authorization';
 import type { GetServerSidePropsContext, GetServerSidePropsResult } from 'next';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -6,10 +7,37 @@ import type { AuthUser } from '@/types/app';
 
 const auth0 = new Auth0Client({
   domain: process.env.AUTH0_DOMAIN || process.env.AUTH0_ISSUER_BASE_URL,
-  appBaseUrl: process.env.AUTH0_BASE_URL,
+  appBaseUrl: process.env.APP_BASE_URL || process.env.AUTH0_BASE_URL,
   authorizationParameters: {
     audience: process.env.AUTH0_AUDIENCE,
     scope: 'openid profile email'
+  },
+  onCallback: async (error, context) => {
+    if (error) {
+      const cause = error.cause;
+      const causeCode = typeof cause === 'object' && cause !== null && 'code' in cause
+        ? cause.code
+        : undefined;
+
+      console.error('[auth0] Callback failed', {
+        code: error.code,
+        causeCode: typeof causeCode === 'string' ? causeCode : undefined
+      });
+
+      return new NextResponse(error.message, {status: 500});
+    }
+
+    if (!context.appBaseUrl) {
+      throw new Error('Auth0 callback requires an application base URL.');
+    }
+
+    const appUrl = new URL(context.appBaseUrl);
+    const redirectUrl = new URL(context.returnTo || '/', appUrl);
+    if (redirectUrl.origin !== appUrl.origin) {
+      throw new Error('Auth0 callback refused a cross-origin redirect.');
+    }
+
+    return NextResponse.redirect(redirectUrl);
   }
 });
 
