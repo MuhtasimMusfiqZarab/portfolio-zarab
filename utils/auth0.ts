@@ -5,8 +5,8 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import type { AuthUser } from '@/types/app';
 
 const auth0 = new Auth0Client({
-  domain: process.env.AUTH0_DOMAIN || process.env.AUTH0_ISSUER_BASE_URL,
-  appBaseUrl: process.env.AUTH0_BASE_URL,
+  domain: process.env.AUTH0_DOMAIN,
+  appBaseUrl: process.env.APP_BASE_URL,
   authorizationParameters: {
     audience: process.env.AUTH0_AUDIENCE,
     scope: 'openid profile email'

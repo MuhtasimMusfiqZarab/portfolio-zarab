@@ -10,8 +10,8 @@ Requires Node.js 20.9 or newer.
 
 ```dotenv
 AUTH0_SECRET=<generate-with-openssl-rand-hex-32>
-AUTH0_BASE_URL=http://localhost:3000
-AUTH0_ISSUER_BASE_URL=https://YOUR_TENANT.us.auth0.com
+APP_BASE_URL=http://localhost:3000
+AUTH0_DOMAIN=YOUR_TENANT.us.auth0.com
 AUTH0_CLIENT_ID=YOUR_AUTH0_CLIENT_ID
 AUTH0_CLIENT_SECRET=YOUR_AUTH0_CLIENT_SECRET
 AUTH0_AUDIENCE=https://YOUR_TENANT.us.auth0.com/api/v2/
@@ -20,7 +20,7 @@ NILEDB_URL=postgresql://<db-user>:<db-password>@<host>:5432/<database>?sslmode=r
 BASE_URL=http://localhost:3000
 ```
 
-3. Replace `YOUR_TENANT` with your Auth0 tenant name. Keep `AUTH0_BASE_URL` as `http://localhost:3000` for local development; this is the app URL, not the Auth0 issuer. Configure Auth0 Allowed Callback URLs to include `http://localhost:3000/auth/callback` and Allowed Logout URLs to include `http://localhost:3000`.
+3. Replace `YOUR_TENANT` with your Auth0 tenant name. `APP_BASE_URL` is the app URL, while `AUTH0_DOMAIN` is the Auth0 tenant hostname without a scheme. Configure Auth0 Allowed Callback URLs to include `http://localhost:3000/auth/callback` and Allowed Logout URLs to include `http://localhost:3000`.
 4. Create a PostgreSQL database with a managed provider (or locally), set `NILEDB_URL` to its connection string, then run `npm run db:migrate` to create the tables and indexes. Keep the connection string private and do not commit it.
 5. Run `npm run dev`.
 
