@@ -20,7 +20,7 @@ const Blogs = ({blogs}: {blogs: Blog[]}) => {
         <span className="subheading">Programming, travelling...</span>
       </Masthead>
       <BasePage
-        title="Newest Blogs - Filip Jerga"
+        title="Newest Blogs - Muhtasim Musfiq"
         className="blog-body">
         <Row>
           {

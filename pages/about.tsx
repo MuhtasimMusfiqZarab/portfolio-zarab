@@ -1,5 +1,3 @@
-
-
 import { useEffect } from 'react';
 import BaseLayout from '@/components/layouts/BaseLayout';
 import BasePage from '@/components/BasePage';
@@ -18,8 +16,8 @@ const About = () => {
   useEffect(() => {
     return () => {
       window.__isAboutLoaded = true;
-    }
-  })
+    };
+  });
 
   const createFadeInClass = () => {
     if (typeof window !== 'undefined') {
@@ -27,42 +25,53 @@ const About = () => {
     }
 
     return 'fadein';
-  }
-
+  };
 
   return (
     <BaseLayout user={data} loading={loading}>
-      <BasePage
-        title="About Me - Filip Jerga"
-        className="about-page">
+      <BasePage title="About Me - Muhtasim Musfiq" className="about-page">
         <Row className="mt-5">
           <Col md="6">
             <div className="left-side">
               <h1 className={`title ${createFadeInClass()}`}>Hello, Welcome</h1>
-              <h4 className={`subtitle ${createFadeInClass()}`}>To About Page</h4>
-              <p className={`subsubTitle ${createFadeInClass()}`}>Feel free to read short description about me.</p>
+              <h4 className={`subtitle ${createFadeInClass()}`}>
+                To About Page
+              </h4>
+              <p className={`subsubTitle ${createFadeInClass()}`}>
+                Feel free to read short description about me.
+              </p>
             </div>
           </Col>
           <Col md="6">
             <div className={`${createFadeInClass()}`}>
-              <p>My name is Filip Jerga and I am an experienced software engineer and freelance developer. </p>
               <p>
-              I have a Master's degree in Artificial Intelligence and several years of experience working
-              on a wide range of technologies and projects from C++ development for ultrasound devices to
-                modern mobile and web applications in React and Angular.
+                Hello, I'm Muhtasim Musfiq Zarab, a full-stack Software Engineer
+                based in Dhaka, with six years of industry experience
+                specializing in JavaScript and its modern ecosystem.
               </p>
               <p>
-              Throughout my career, I have acquired advanced technical knowledge and the ability to explain
-              programming topics clearly and in detail to a broad audience. I invite you to take my course,
-              where I have put a lot of effort to explain web and software engineering concepts in a detailed,
-              hands-on and understandable way.
+                I focus on writing clean, reusable code and delivering reliable
+                solutions on tight deadlines. I've worked across React, Next.js,
+                Node.js, NestJS and React Native, building products such as a
+                lead-generation platform, a food-delivery backend with bKash
+                payment integration, and a WooCommerce-based mobile app.
+              </p>
+              <p>
+                Most recently I worked as a Team Lead at OneSearch.io, managing
+                a team of 8. I hold a BSc in Computer Science and Engineering
+                from the Islamic University of Technology (IUT). I'm always
+                eager to pick up new technologies and push my technical
+                boundaries.I am currently seeking new opportunities to
+                contribute my skills and expertise to a dynamic team. If you're
+                looking for a dedicated and experienced software engineer,
+                please feel free to reach out to me.
               </p>
             </div>
           </Col>
         </Row>
       </BasePage>
     </BaseLayout>
-  )
-}
+  );
+};
 
 export default About;

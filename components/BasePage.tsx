@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Container } from 'reactstrap';
 import Head from 'next/head';
@@ -16,10 +15,11 @@ interface BasePageProps {
   children?: ReactNode;
 }
 
-const PageHeader = ({header}: {header: string}) =>
+const PageHeader = ({ header }: { header: string }) => (
   <div className="page-header">
     <h1 className="page-header-title">{header}</h1>
   </div>
+);
 
 const BasePage = (props: BasePageProps) => {
   const router = useRouter();
@@ -28,10 +28,11 @@ const BasePage = (props: BasePageProps) => {
     indexPage,
     className = '',
     header,
-    title = "Portfolio - Filip Jerga",
-    metaDescription="My name is Filip Jerga and I am an experienced software engineer and freelance developer. Throughout my career, I have acquired advanced technical knowledge and the ability to explain programming topics clearly and in detail to a broad audience.",
+    title = 'Portfolio - Muhtasim Musfiq',
+    metaDescription = 'My name is Muhtasim Musfiq Zarab and I am a full-stack Software Engineer with six years of experience in JavaScript, TypeScript, React, Next.js, Node.js and NestJS, based in Dhaka, Bangladesh.',
     canonicalPath,
-    children } = props;
+    children,
+  } = props;
 
   const pageType = indexPage ? 'index-page' : 'base-page';
   const Wrapper = noWrapper ? React.Fragment : Container;
@@ -44,24 +45,40 @@ const BasePage = (props: BasePageProps) => {
         <meta name="title" key="title" content={title} />
         <meta property="og:title" key="og:title" content={title} />
         <meta property="og:locale" key="og:locale" content="en_EU" />
-        <meta property="og:url" key="og:url" content={`${process.env.BASE_URL}${router.asPath}`} />
+        <meta
+          property="og:url"
+          key="og:url"
+          content={`${process.env.BASE_URL}${router.asPath}`}
+        />
         <meta property="og:type" key="og:type" content="website" />
-        <meta property="og:description" key="og:description" content={metaDescription} />
-        <meta property="og:image" key="og:image" content={`${process.env.BASE_URL}/images/section-1.png`} />
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet"></link>
-        <link rel="icon" type="image/x-icon" href="/images/favicon.ico"/>
+        <meta
+          property="og:description"
+          key="og:description"
+          content={metaDescription}
+        />
+        <meta
+          property="og:image"
+          key="og:image"
+          content={`${process.env.BASE_URL}/images/section-1.png`}
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap"
+          rel="stylesheet"
+        ></link>
+        <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
         <link
           rel="canonical"
-          href={`${process.env.BASE_URL}${canonicalPath ? canonicalPath : router.asPath}`} />
+          href={`${process.env.BASE_URL}${canonicalPath ? canonicalPath : router.asPath}`}
+        />
       </Head>
       <div className={`${pageType} ${className}`}>
         <Wrapper>
-          { header && <PageHeader header={header} /> }
+          {header && <PageHeader header={header} />}
           {children}
         </Wrapper>
       </div>
     </>
-  )
-}
+  );
+};
 
 export default BasePage;

@@ -23,7 +23,7 @@ const PortfolioDetail = ({portfolio}: {portfolio: Portfolio}) => {
       <BasePage
         noWrapper
         indexPage
-        title={`${portfolio.title} - Filip Jerga`}
+        title={`${portfolio.title} - Muhtasim Musfiq`}
         metaDescription={portfolio.description}>
         <div className="portfolio-detail">
           <div className="cover-container d-flex h-100 p-3 mx-auto flex-column">

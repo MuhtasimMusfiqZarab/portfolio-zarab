@@ -13,7 +13,7 @@ const Cv = () => {
         title="CV - Muhtasim Musfiq Zarab">
         <Row>
           <Col md={{size: 8, offset: 2}}>
-            <iframe style={{width: '100%', height: '800px'}} src="/jerga_cv.pdf"/>
+            <iframe style={{width: '100%', height: '800px'}} src="/Muhtasim%20Musfiq%20Zarab.pdf"/>
           </Col>
         </Row>
       </BasePage>

@@ -1,4 +1,3 @@
-
 import { useState, useRef, useEffect } from 'react';
 import BaseLayout from '@/components/layouts/BaseLayout';
 import BasePage from '@/components/BasePage';
@@ -6,7 +5,15 @@ import { Container, Row, Col } from 'reactstrap';
 import { ReactTyped as Typed } from 'react-typed';
 import { useGetUser } from '@/actions/user';
 
-const ROLES = ['Developer', 'Tech Lover', 'Team Player', 'Course Creator', 'React.js', 'Angular'];
+const ROLES = [
+  'Developer',
+  'Tech Lover',
+  'Team Player',
+  'JavaScript Enthusiast',
+  'React.js',
+  'Next Js',
+  'Nest Js',
+];
 const Index = () => {
   const [isFlipping, setIsFlipping] = useState(false);
   const { data, loading } = useGetUser();
@@ -16,22 +23,23 @@ const Index = () => {
     startAnimation();
     return () => {
       if (flipInterval.current) clearInterval(flipInterval.current);
-    }
+    };
   }, []);
 
   const startAnimation = () => {
     flipInterval.current = setInterval(() => {
-      setIsFlipping(prevFlipping => !prevFlipping);
+      setIsFlipping((prevFlipping) => !prevFlipping);
     }, 20000);
-  }
+  };
 
   return (
     <BaseLayout
       user={data}
       loading={loading}
       navClass="transparent"
-      className={`cover ${isFlipping ? 'cover-orange' : 'cover-blue'}`}>
-      <BasePage indexPage title="Portfolio - Filip Jerga">
+      className={`cover ${isFlipping ? 'cover-orange' : 'cover-blue'}`}
+    >
+      <BasePage indexPage title="Portfolio - Muhtasim Musfiq">
         <div className="main-section">
           <div className="background-image">
             <img src="/images/background-index.png" />
@@ -44,9 +52,9 @@ const Index = () => {
                     <div className="front">
                       <div className="image image-1">
                         <div className="hero-section-content">
-                          <h2> Full Stack Developer </h2>
+                          <h2> Software Engineer </h2>
                           <div className="hero-section-content-intro">
-                            Have a look at my portfolio and job history.
+                            Have a look at my projects and work experience.
                           </div>
                         </div>
                       </div>
@@ -57,9 +65,10 @@ const Index = () => {
                     <div className="back">
                       <div className="image image-2">
                         <div className="hero-section-content">
-                          <h2>React and Next is Amazing!</h2>
+                          <h2>JavaScript, React, Next.js & NestJS</h2>
                           <div className="hero-section-content-intro">
-                            Software developer ready for a project of any type!
+                            Full-stack engineer who ships reliable solutions on
+                            tight deadlines.
                           </div>
                         </div>
                       </div>
@@ -73,8 +82,8 @@ const Index = () => {
               <Col md="6" className="hero-welcome-wrapper">
                 <div className="hero-welcome-text">
                   <h1>
-                    Welcome to the portfolio website of Filip Jerga.
-                    Get informed, collaborate and discover projects I was working on through the years!
+                    Welcome to my portfolio. Explore my work experience and the
+                    projects I've built over the past six years!
                   </h1>
                 </div>
                 <Typed
@@ -89,9 +98,7 @@ const Index = () => {
                   cursorChar="|"
                 />
                 <div className="hero-welcome-bio">
-                  <h1>
-                    Let's take a look on my work.
-                  </h1>
+                  <h1>Let's take a look on my work.</h1>
                 </div>
               </Col>
             </Row>
@@ -99,7 +106,7 @@ const Index = () => {
         </div>
       </BasePage>
     </BaseLayout>
-  )
-}
+  );
+};
 
 export default Index;

@@ -36,7 +36,7 @@ const Portfolios = ({portfolios: initialPortfolios, loadError}: InferGetStaticPr
   return (
     <BaseLayout user={dataU} loading={loadingU}>
       <BasePage
-        title="Newest Portfolios - Filip Jerga"
+        title="Newest Portfolios - Muhtasim Musfiq"
         header="Portfolios"
         className="portfolio-page">
         {loadError && (

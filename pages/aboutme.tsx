@@ -11,7 +11,7 @@ const AboutMe = () => {
   return (
     <BaseLayout user={data} loading={loading}>
       <BasePage
-        title="About Me - Filip Jerga"
+        title="About Me - Muhtasim Musfiq"
         className="about-page"
         canonicalPath="/about">
         <Row className="mt-5">
@@ -24,7 +24,7 @@ const AboutMe = () => {
           </Col>
           <Col md="6">
             <div>
-              <p>My name is Filip Jerga and I am an experienced software engineer and freelance developer. </p>
+              <p>My name is Muhtasim Musfiq and I am an experienced software engineer and freelance developer. </p>
               <p>
               I have a Master's degree in Artificial Intelligence and several years of experience working
               on a wide range of technologies and projects from C++ development for ultrasound devices to

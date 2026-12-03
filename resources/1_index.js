@@ -13,7 +13,7 @@
                 <div className="hero-section-content">
                   <h2> Full Stack Web Developer </h2>
                   <div className="hero-section-content-intro">
-                    Have a look at my portfolio and job history.
+                    Have a look at my projects and work experience.
                   </div>
                 </div>
                 <img className="image" src="/images/section-1.png"/>
@@ -27,7 +27,7 @@
         <Col md="6" className="hero-welcome-wrapper">
           <div className="hero-welcome-text">
             <h1>
-              Welcome to the portfolio website of Filip Jerga.
+              Welcome to the portfolio website of Muhtasim Musfiq.
               Get informed, collaborate and discover projects I was working on through the years!
             </h1>
           </div>

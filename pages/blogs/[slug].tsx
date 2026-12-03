@@ -15,7 +15,7 @@ const BlogDetail = ({blog, author}: BlogDetailProps) => {
   return (
     <BaseLayout user={data} loading={loading}>
       <BasePage
-        title={`${blog.title} - Filip Jerga`}
+        title={`${blog.title} - Muhtasim Musfiq`}
         metaDescription={blog.subTitle}
         className="slate-container">
         <Row>
