@@ -1,21 +1,23 @@
 
 import Header from '@/components/shared/Header';
 import type { ReactNode } from 'react';
-import type { AuthUser } from '@/types/app';
+import type { AuthUser, PortfolioKind } from '@/types/app';
 
 interface BaseLayoutProps {
   className?: string;
   user?: AuthUser;
   navClass?: string;
+  activePortfolioKind?: PortfolioKind;
   loading?: boolean;
   children?: ReactNode;
 }
 
-const BaseLayout = ({className = '', user, navClass = 'with-bg', loading, children}: BaseLayoutProps) => {
+const BaseLayout = ({className = '', user, navClass = 'with-bg', activePortfolioKind, loading, children}: BaseLayoutProps) => {
   return (
     <div className="layout-container">
       <Header
         className={navClass}
+        activePortfolioKind={activePortfolioKind}
         user={user}
         loading={loading}  />
       <main className={`cover ${className}`}>

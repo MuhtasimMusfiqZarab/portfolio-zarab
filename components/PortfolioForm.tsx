@@ -98,6 +98,10 @@ const PortfolioForm = ({onSubmit, initialData = {}}: PortfolioFormProps) => {
               className="form-control"
               id="location"/>
           </div>
+          <div className="form-group">
+            <label htmlFor="techStack">Tech Stack (comma separated)</label>
+            <input {...register('techStack')} type="text" className="form-control" id="techStack"/>
+          </div>
         </>
       )}
 

@@ -120,15 +120,23 @@ function createSlug(title: string, id: string) {
 }
 
 export async function listPortfolios(kind?: PortfolioKind): Promise<Portfolio[]> {
-  const {rows} = await query<PortfolioRow>(
-    `SELECT id, kind, title, company, company_website, location, description,
-            start_date, end_date, tech_stack, github_url, demo_url, project_status
-     FROM portfolios
-     WHERE $1::text IS NULL OR kind = $1
-     ORDER BY created_at DESC, id DESC`,
-    [kind ?? null]
-  );
-  return rows.map(serializePortfolio);
+  const text = `SELECT id, kind, title, company, company_website, location, description,
+                       start_date, end_date, tech_stack, github_url, demo_url, project_status
+                FROM portfolios
+                WHERE $1::text IS NULL OR kind = $1
+                ORDER BY created_at DESC, id DESC`;
+
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const {rows} = await query<PortfolioRow>(text, [kind ?? null]);
+      return rows.map(serializePortfolio);
+    } catch (error) {
+      if (attempt === 0 && error instanceof Error && error.message === 'Connection terminated unexpectedly') {
+        continue;
+      }
+      throw error;
+    }
+  }
 }
 
 export async function getPortfolio(id: string): Promise<Portfolio> {
@@ -156,7 +164,7 @@ export async function createPortfolio(input: unknown): Promise<Portfolio> {
   const companyWebsite = isProject ? null : parseOptionalText(data.companyWebsite, 'companyWebsite');
   const location = isProject ? null : parseOptionalText(data.location, 'location');
   const description = parseOptionalText(data.description, 'description');
-  const techStack = isProject ? parseOptionalText(data.techStack, 'techStack') : null;
+  const techStack = parseOptionalText(data.techStack, 'techStack');
   const githubUrl = isProject ? parseOptionalUrl(data.githubUrl, 'githubUrl') : null;
   const demoUrl = isProject ? parseOptionalUrl(data.demoUrl, 'demoUrl') : null;
   const projectStatus = isProject ? parseProjectStatus(data.projectStatus) : null;

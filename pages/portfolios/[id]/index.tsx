@@ -1,12 +1,28 @@
 
+import { Fragment } from 'react';
 import BaseLayout from '@/components/layouts/BaseLayout';
 import BasePage from '@/components/BasePage';
+import Link from 'next/link';
 import { useGetUser } from '@/actions/user';
 import { formatDate } from 'helpers/functions';
 import { getPortfolio, listPortfolios } from '@/lib/content';
 import { useRouter } from 'next/router';
 import type { GetStaticPaths, GetStaticProps } from 'next';
 import type { Portfolio } from '@/types/app';
+
+const renderDescription = (description: string) =>
+  description.split(/(https?:\/\/[^\s]+)/gi).map((part, index) => {
+    if (!/^https?:\/\//i.test(part)) return <Fragment key={index}>{part}</Fragment>;
+
+    const punctuation = part.match(/[.,!?;:]+$/)?.[0] ?? '';
+    const url = punctuation ? part.slice(0, -punctuation.length) : part;
+    return (
+      <Fragment key={index}>
+        {url && <a href={url} target="_blank" rel="noopener noreferrer">{url}</a>}
+        {punctuation}
+      </Fragment>
+    );
+  });
 
 const PortfolioDetail = ({portfolio}: {portfolio: Portfolio}) => {
   const { data: dataU, loading: loadingU } = useGetUser();
@@ -19,6 +35,7 @@ const PortfolioDetail = ({portfolio}: {portfolio: Portfolio}) => {
   return (
     <BaseLayout
       navClass="transparent"
+      activePortfolioKind={portfolio.kind}
       user={dataU} loading={loadingU}>
       <BasePage
         noWrapper
@@ -33,13 +50,30 @@ const PortfolioDetail = ({portfolio}: {portfolio: Portfolio}) => {
               }
               { !router.isFallback &&
                 <>
+                  <Link
+                    href={portfolio.kind === 'project' ? '/projects' : '/experience'}
+                    className="portfolio-back-link">
+                    Back to {portfolio.kind === 'project' ? 'Projects' : 'Experience'}
+                  </Link>
                   <h1 className="cover-heading">{portfolio.title}</h1>
                   {portfolio.kind === 'experience' ? (
                     <>
                       <p className="lead dates">{formatDate(portfolio.startDate)} - {formatDate(portfolio.endDate) || 'Present'}</p>
                       <p className="lead info mb-0">
-                        {[portfolio.company, portfolio.location].filter(Boolean).join(' | ')}
+                        {portfolio.company && portfolio.companyWebsite ? (
+                          <a
+                            href={portfolio.companyWebsite}
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            {portfolio.company}
+                          </a>
+                        ) : portfolio.company}
+                        {portfolio.company && portfolio.location && ' | '}
+                        {portfolio.location}
                       </p>
+                      {portfolio.techStack && (
+                        <p className="lead info mb-0">Tech Stack: {portfolio.techStack}</p>
+                      )}
                     </>
                   ) : (
                     <>
@@ -47,12 +81,7 @@ const PortfolioDetail = ({portfolio}: {portfolio: Portfolio}) => {
                       <p className="lead">Status: {portfolio.projectStatus.replace('-', ' ')}</p>
                     </>
                   )}
-                  <p className="lead">{portfolio.description}</p>
-                  {portfolio.kind === 'experience' && portfolio.companyWebsite && (
-                    <p className="lead">
-                      <a href={portfolio.companyWebsite} target="_blank" rel="noreferrer" className="btn btn-lg btn-secondary">Visit Company</a>
-                    </p>
-                  )}
+                  <p className="lead description">{renderDescription(portfolio.description)}</p>
                   {portfolio.kind === 'project' && (
                     <p className="lead">
                       {portfolio.githubUrl && (

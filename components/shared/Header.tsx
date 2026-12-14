@@ -14,19 +14,20 @@ import {
   DropdownItem
 } from 'reactstrap';
 import ActiveLink from 'components/shared/ActiveLink';
-import type { AuthPageProps } from '@/types/app';
+import type { AuthPageProps, PortfolioKind } from '@/types/app';
 
 interface NavLinkProps {
   href: string;
   title: string;
   className?: string;
+  isActive?: boolean;
 }
 
 const BsNavLink = (props: NavLinkProps) => {
-  const { href, title, className=''} = props;
+  const { href, title, className='', isActive = false } = props;
   return (
     <ActiveLink activeClassName="active" href={href}>
-      <span className={`nav-link port-navbar-link ${className}`}>{title}</span>
+      <span className={`nav-link port-navbar-link ${className}${isActive ? ' active' : ''}`}>{title}</span>
     </ActiveLink>
   )
 }
@@ -81,9 +82,10 @@ const AdminMenu = () => {
 
 interface HeaderProps extends AuthPageProps {
   className?: string;
+  activePortfolioKind?: PortfolioKind;
 }
 
-const Header = ({user, loading, className = ''}: HeaderProps) => {
+const Header = ({user, loading, className = '', activePortfolioKind}: HeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const toggle = () => setIsOpen(!isOpen);
@@ -122,10 +124,10 @@ const Header = ({user, loading, className = ''}: HeaderProps) => {
               <BsNavLink href="/about" title="About"/>
             </NavItem>
             <NavItem className="port-navbar-item">
-              <BsNavLink href="/experience" title="Experience"/>
+              <BsNavLink href="/experience" title="Experience" isActive={activePortfolioKind === 'experience'}/>
             </NavItem>
             <NavItem className="port-navbar-item">
-              <BsNavLink href="/projects" title="Projects"/>
+              <BsNavLink href="/projects" title="Projects" isActive={activePortfolioKind === 'project'}/>
             </NavItem>
             <NavItem className="port-navbar-item">
               <BsNavLink href="/blogs" title="Blogs"/>
